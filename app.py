@@ -87,6 +87,7 @@ faze = [
 ]
 
 # --- VÝPOČETNÍ JÁDRO ---
+# --- VÝPOČETNÍ JÁDRO ---
 cashflow = pocatecni_kapital
 historie = []
 
@@ -98,6 +99,7 @@ for mesic in range(1, 61):
     if mesic != 1: 
         nove_pujcky = sum(p.jistina for p in pujcky if p.start_mesic == mesic)
     else:
+        # V 1. měsíci přičteme všechny startovní půjčky do kapitálu
         nove_pujcky = sum(p.jistina for p in pujcky)
         
     celkove_prijmy = prijmy_najem + (nove_pujcky if mesic == 1 else 0)
@@ -118,11 +120,12 @@ for mesic in range(1, 61):
     cashflow += (celkove_prijmy - celkove_vydaje)
     celkovy_dluh = sum(p.aktualni_dluh for p in pujcky)
     
+    # Bezpečné uložení do historie bez složitých podmínek
     historie.append({
         "Měsíc": mesic,
         "Fáze": aktualni_faze.nazev,
         "Počáteční Cashflow": pocatecni_stav,
-        "Příjmy z nájmů": prjmy_najem if 'prjmy_najem' in locals() else blackjack_prijmy := prijmy_najem,
+        "Příjmy z nájmů": prijmy_najem,
         "Konečné Cashflow": cashflow,
         "Celkový Dluh": celkovy_dluh,
         "Zaplacené Úroky": celkove_uroky,
